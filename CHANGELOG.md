@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- record the plan and registry error reconciliation inventory. (#402)
+
+### Fixed
+
 - add subscription error messages for codes 27 through 31. (#401)
 
 ## [0.1.0] - 2024-01-01
