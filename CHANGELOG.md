@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- use the selected network for charge explorer links. (#403)
+
+### Fixed
+
 - record the plan and registry error reconciliation inventory. (#402)
 
 ### Fixed
