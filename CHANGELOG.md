@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- exclude ended subscriptions from allowance requirements. (#404)
+
+### Fixed
+
 - use the selected network for charge explorer links. (#403)
 
 ### Fixed
