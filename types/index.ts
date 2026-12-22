@@ -30,6 +30,8 @@ export interface Subscription {
   status: SubStatus;
   /** 0 for a subscription created without a plan. */
   planId: number;
+  trialLedgers?: number;
+  expiresAt?: number | null;
 }
 
 /** A merchant's reusable billing terms. */
@@ -44,6 +46,8 @@ export interface Plan {
   defaultCap: bigint;
   active: boolean;
   createdAt: number;
+  description?: string | null;
+  subscriberCount?: number;
 }
 
 export interface RegistryStats {

@@ -179,6 +179,8 @@ export function decodeSubscription(raw: Raw): Subscription {
     nextChargeLedger: toNumber(raw.next_charge_ledger),
     status: toNumber(raw.status) as SubStatus,
     planId: toNumber(raw.plan_id),
+    trialLedgers: toNumber(raw.trial_ledgers ?? 0),
+    expiresAt: raw.expires_at == null ? null : toNumber(raw.expires_at),
   };
 }
 
@@ -193,6 +195,8 @@ export function decodePlan(raw: Raw): Plan {
     defaultCap: toBigInt(raw.default_cap),
     active: Boolean(raw.active),
     createdAt: toNumber(raw.created_at),
+    description: raw.description == null ? null : String(raw.description),
+    subscriberCount: toNumber(raw.subscriber_count ?? 0),
   };
 }
 
