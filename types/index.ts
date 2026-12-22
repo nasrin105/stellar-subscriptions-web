@@ -9,6 +9,7 @@ export enum SubStatus {
   Paused = 1,
   Cancelled = 2,
   Exhausted = 3,
+  MerchantEnded = 4,
 }
 
 /** A subscriber's bounded, revocable authorization, as stored on-chain. */
@@ -29,6 +30,8 @@ export interface Subscription {
   status: SubStatus;
   /** 0 for a subscription created without a plan. */
   planId: number;
+  trialLedgers?: number;
+  expiresAt?: number | null;
 }
 
 /** A merchant's reusable billing terms. */
@@ -43,6 +46,8 @@ export interface Plan {
   defaultCap: bigint;
   active: boolean;
   createdAt: number;
+  description?: string | null;
+  subscriberCount?: number;
 }
 
 export interface RegistryStats {
@@ -73,7 +78,16 @@ export interface ChargeEvent {
   txHash: string;
 }
 
-export type TxPhase = "idle" | "checking" | "building" | "signing" | "submitting" | "confirming" | "success" | "error";
+export type TxPhase =
+  | "idle"
+  | "checking"
+  | "building"
+  | "signing"
+  | "submitting"
+  | "confirming"
+  | "success"
+  | "error"
+  | "timeout";
 
 export interface TxResult {
   hash: string;
